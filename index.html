@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ValidadeZero — sistema anti-desperdício para mercadinhos e padarias. Veja o que vence primeiro, aplique desconto progressivo e salve dinheiro antes que o produto vire prejuízo." />
+  <title>ValidadeZero — nada vence sem avisar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23c8f542'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial Black' font-weight='900' text-anchor='middle' fill='%23123b1f'%3E0%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>NADA VENCE SEM AVISAR ✦ DESCONTO ANTES DO PREJUÍZO ✦ FEIRA, PADARIA &amp; MERCADINHO ✦ VALIDADE ZERO ✦&nbsp;</span>
+      <span>NADA VENCE SEM AVISAR ✦ DESCONTO ANTES DO PREJUÍZO ✦ FEIRA, PADARIA &amp; MERCADINHO ✦ VALIDADE ZERO ✦&nbsp;</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="dot"></span> Anti-desperdício para mercadinhos &amp; padarias</p>
+        <h1>VALIDADE<br /><span class="hero-zero">ZERO</span><span class="hero-bang">!</span></h1>
+        <p class="hero-sub">O produto que vence amanhã ainda pode virar dinheiro hoje. Veja o que está no limite, baixe o preço na hora certa e pare de jogar lucro no lixo.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#cadastro">＋ Cadastrar produto</a>
+          <a class="btn btn-ghost" href="#prateleira">Ver a prateleira ↓</a>
+        </div>
+        <p class="hero-note">✎ dados de exemplo já carregados — mexa à vontade, fica salvo no seu navegador</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="tag tag-main">
+          <span class="tag-hole"></span>
+          <small>HOJE NA PROMOÇÃO</small>
+          <strong>-60%</strong>
+          <span>no que vence hoje</span>
+        </div>
+        <div class="sticker sticker-lime">vence<br />hoje!</div>
+        <div class="sticker sticker-orange">não<br />desperdiça</div>
+        <div class="sticker sticker-cream">preço<br />de feira</div>
+        <div class="hero-receipt">
+          <p>— CUPOM DO DIA —</p>
+          <p><span>desperdício</span><b>R$ 0,00</b></p>
+          <p><span>lucro salvo</span><b>↑ subindo</b></p>
+          <p class="receipt-total"><span>TOTAL</span><b>ZERO</b></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ===== Painel de impacto ===== -->
+    <section class="impact" aria-label="Painel de impacto">
+      <article class="impact-card impact-saved">
+        <span class="impact-label">💸 Dinheiro salvo</span>
+        <strong id="statSaved">R$ 0,00</strong>
+        <p>recuperado vendendo com desconto antes de vencer</p>
+        <span class="impact-sticker">no bolso!</span>
+      </article>
+      <article class="impact-card impact-risk">
+        <span class="impact-label">⚠️ Valor em risco</span>
+        <strong id="statRisk">R$ 0,00</strong>
+        <p>em produtos que vencem nos próximos 7 dias</p>
+        <span class="impact-sticker">corre!</span>
+      </article>
+      <article class="impact-card impact-critical">
+        <span class="impact-label">🚨 Críticos agora</span>
+        <strong id="statCritical">0</strong>
+        <p id="statCriticalDetail">itens vencidos, vencendo hoje ou amanhã</p>
+        <span class="impact-sticker">prioridade</span>
+      </article>
+      <article class="impact-card impact-loss">
+        <span class="impact-label">🗑️ Perda registrada</span>
+        <strong id="statLoss">R$ 0,00</strong>
+        <p id="statLossDetail">descartado até agora — a meta é não subir</p>
+        <span class="impact-sticker">evitar</span>
+      </article>
+    </section>
+
+    <div class="layout">
+      <!-- ===== Cadastro ===== -->
+      <section class="panel form-panel" id="cadastro" aria-labelledby="formTitle">
+        <div class="panel-head">
+          <h2 id="formTitle">Etiquetar<br />produto</h2>
+          <span class="panel-sticker">novo na<br />prateleira</span>
+        </div>
+        <p class="panel-sub">Preencha como quem escreve a etiqueta à mão: nome, preço e — o mais importante — a validade.</p>
+
+        <form id="productForm" novalidate>
+          <input type="hidden" id="fieldId" />
+
+          <label class="field">
+            <span>Nome do produto *</span>
+            <input type="text" id="fieldName" placeholder="Ex.: Bolo de cenoura c/ chocolate" maxlength="70" autocomplete="off" />
+            <small class="field-error" data-error-for="fieldName"></small>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Categoria *</span>
+              <select id="fieldCategory">
+                <option value="">Escolha…</option>
+                <option>Padaria</option>
+                <option>Laticínios</option>
+                <option>Frios e carnes</option>
+                <option>Hortifruti</option>
+                <option>Mercearia</option>
+                <option>Bebidas</option>
+                <option>Doces</option>
+                <option>Outros</option>
+              </select>
+              <small class="field-error" data-error-for="fieldCategory"></small>
+            </label>
+            <label class="field">
+              <span>Quantidade *</span>
+              <input type="number" id="fieldQty" min="1" step="1" placeholder="12" inputmode="numeric" />
+              <small class="field-error" data-error-for="fieldQty"></small>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Preço de custo (R$) *</span>
+              <input type="number" id="fieldCost" min="0" step="0.01" placeholder="4,50" inputmode="decimal" />
+              <small class="field-error" data-error-for="fieldCost"></small>
+            </label>
+            <label class="field">
+              <span>Preço de venda (R$) *</span>
+              <input type="number" id="fieldPrice" min="0" step="0.01" placeholder="9,90" inputmode="decimal" />
+              <small class="field-error" data-error-for="fieldPrice"></small>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Data de validade *</span>
+            <input type="date" id="fieldExpiry" />
+            <small class="field-error" data-error-for="fieldExpiry"></small>
+          </label>
+
+          <div class="form-preview" id="formPreview" hidden></div>
+
+          <button type="submit" class="btn btn-submit" id="submitBtn">Colar na prateleira →</button>
+          <button type="button" class="btn btn-cancel" id="cancelEditBtn" hidden>Cancelar edição</button>
+        </form>
+
+        <div class="discount-table" aria-label="Tabela de desconto progressivo">
+          <h3>Desconto progressivo</h3>
+          <ul>
+            <li><span>Vence em 5–7 dias</span><b class="d10">-10%</b></li>
+            <li><span>Vence em 2–4 dias</span><b class="d25">-25%</b></li>
+            <li><span>Vence amanhã</span><b class="d40">-40%</b></li>
+            <li><span>Vence hoje</span><b class="d60">-60%</b></li>
+            <li><span>Vencido</span><b class="dout">descartar</b></li>
+          </ul>
+          <p>Quanto mais perto do vencimento, maior o desconto — melhor vender barato do que perder tudo.</p>
+        </div>
+
+        <button type="button" class="reset-link" id="resetDemoBtn">↺ Restaurar dados de exemplo</button>
+      </section>
+
+      <!-- ===== Prateleira ===== -->
+      <section class="panel shelf-panel" id="prateleira" aria-labelledby="shelfTitle">
+        <div class="shelf-head">
+          <div>
+            <h2 id="shelfTitle">A prateleira</h2>
+            <p class="panel-sub">Ordenada por urgência: o que vence primeiro aparece primeiro. <b id="shelfCount"></b></p>
+          </div>
+          <span class="panel-sticker sticker-tilt">olho na<br />validade 👀</span>
+        </div>
+
+        <div class="filters">
+          <div class="chips" role="group" aria-label="Filtrar por urgência" id="urgencyChips">
+            <button type="button" class="chip is-active" data-urgency="all">Tudo</button>
+            <button type="button" class="chip chip-expired" data-urgency="expired">Vencido</button>
+            <button type="button" class="chip chip-today" data-urgency="today">Hoje</button>
+            <button type="button" class="chip chip-tomorrow" data-urgency="tomorrow">Amanhã</button>
+            <button type="button" class="chip chip-week" data-urgency="week">Esta semana</button>
+            <button type="button" class="chip chip-ok" data-urgency="ok">Tranquilo</button>
+          </div>
+          <div class="filter-row">
+            <label class="search-box">
+              <span aria-hidden="true">🔍</span>
+              <input type="search" id="searchInput" placeholder="Buscar produto…" aria-label="Buscar produto" />
+            </label>
+            <select id="categoryFilter" aria-label="Filtrar por categoria">
+              <option value="all">Todas as categorias</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw sw-expired"></i>vencido</span>
+          <span><i class="sw sw-today"></i>hoje</span>
+          <span><i class="sw sw-tomorrow"></i>amanhã</span>
+          <span><i class="sw sw-week"></i>esta semana</span>
+          <span><i class="sw sw-ok"></i>tranquilo</span>
+        </div>
+
+        <ul class="product-list" id="productList"></ul>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-big">Prateleira vazia por aqui 🧺</p>
+          <p>Nenhum produto bate com esse filtro. Limpe a busca ou cadastre um item novo ao lado.</p>
+          <button type="button" class="btn btn-dark" id="clearFiltersBtn">Limpar filtros</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="how">
+      <h2>Como funciona <span>na prática</span></h2>
+      <ol class="how-steps">
+        <li><b>1</b><h3>Etiquete</h3><p>Cadastre o produto com quantidade, preços e validade assim que ele chega.</p></li>
+        <li><b>2</b><h3>Receba o alerta</h3><p>A prateleira se organiza sozinha: vencido e “vence hoje” gritam em vermelho e laranja.</p></li>
+        <li><b>3</b><h3>Baixe o preço</h3><p>O desconto progressivo (10% → 60%) já vem calculado, com o preço promocional pronto pra etiqueta.</p></li>
+        <li><b>4</b><h3>Salve o dinheiro</h3><p>Marque a venda e veja o “dinheiro salvo” subir. Descartou? A perda fica registrada pra aprender.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-logo">VALIDADE<span>ZERO</span>!</p>
+    <p>Feito para mercadinhos, padarias e feirantes que não querem ver lucro virar lixo. Dados fictícios de demonstração, salvos apenas no seu navegador (localStorage).</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
